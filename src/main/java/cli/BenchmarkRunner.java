@@ -2,6 +2,7 @@ package cli;
 
 import algorithms.InsertionSort;
 import algorithms.OptimizedInsertionSort;
+import algorithms.SelectionSort;
 import algorithms.metrics.PerformanceTracker;
 import java.util.Random;
 import java.io.FileWriter;
@@ -57,6 +58,9 @@ public class BenchmarkRunner {
 
         if (algorithm.equals("BasicInsertion")) {
             InsertionSort sorter = new InsertionSort(tracker);
+            sorter.sort(testArray);
+        } else if (algorithm.equals("SelectionSort")) {
+            SelectionSort sorter = new SelectionSort(tracker);
             sorter.sort(testArray);
         } else {
             OptimizedInsertionSort sorter = new OptimizedInsertionSort(tracker);
